@@ -55,6 +55,7 @@ h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
     <p>אנחנו הילדים של שלהבות חב"ד. טוב, פעם היינו ילדים. היום אנחנו כבר גדולים, ויקנעם היא עיר הלב.</p>
     <p>השארנו לך משהו חשוב בתיבה, אבל היא נעולה בסיסמה.</p>
     <p>הסיסמה מחולקת לשמונה שלהבות, והן מפוזרות ברחבי בית הספר. רק חיילי אור יכולים למצוא אותן.</p>
+    <p>כל שלהבת מפעילה אינטליגנציה אחרת: לשונית, לוגית, מרחבית, מוזיקלית, גופנית, בין-אישית, תוך-אישית וטבעית.</p>
     <p><strong>מוכן להתגייס?</strong></p>
   </div>
   <button class="cta" id="startBtn" type="button">מתגייסים, והשעון מתקתק</button>
@@ -83,7 +84,7 @@ h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 </style>
 <section class="view" id="board" hidden>
   <div class="top">
-    <div><h1>מבצע 2040</h1><div class="count" id="count">0 מתוך 8 להבות דולקות</div></div>
+    <div><h1>מבצע 2040</h1><div class="count" id="count">0 מתוך 8 להבות דולקות</div><div class="count">שמונה שלהבות, וכל אחת מפעילה אינטליגנציה אחרת</div></div>
     <div class="clock" id="clock" aria-label="הזמן שנותר">60:00</div>
   </div>
   <div class="grid" id="grid"></div>
@@ -226,7 +227,7 @@ const P = [
    after:'הלהבה מחכה בתוך התוף.',
    hint:'המנצח שלנו יכול לעזור. תסתכלו על היד שלו.'},
   {id:5, type:'letter', name:'רק ביחד נדלק האור', intel:'גופנית', place:'החצר', c:'#6fd3f2', letter:'ע',
-   info:'המעגל נדלק רק כשכולם מחוברים. כשתמצאו את הלהבה, בחרו את האות שכתובה עליה.',
+   info:'התמונה שלמה רק כשכולם בפנים. סדרו את הילדים לתמונה אחת, ובחרו את האות שמופיעה בה.',
    after:'ממשיכים לחידה הבאה.', hint:'אולי מישהו חסר לנו?'},
   {id:6, type:'letter', name:'בשלהבות חב"ד מונעים בדידות וחרמות', intel:'בין-אישית', place:'ספסל ואהבת', c:'#6c9cf5', letter:'א',
    info:'בספסל ואהבת מקשיבים לשני הצדדים. כשתמצאו את הלהבה, בחרו את האות שכתובה עליה.',
@@ -425,7 +426,7 @@ function openSheet(p){
   const d = $('sheet');
   d.style.setProperty('--c', p.c);
   $('shTitle').textContent = p.id + '. ' + p.name;
-  $('shIntel').textContent = p.intel;
+  $('shIntel').textContent = 'אינטליגנציה ' + p.intel;
   $('shPlace').textContent = p.place;
   say('');
   const done = !!S.found[p.id];
